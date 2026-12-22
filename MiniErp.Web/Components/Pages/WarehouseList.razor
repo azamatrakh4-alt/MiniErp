@@ -1,0 +1,30 @@
+@page "/warehouses"
+@using MiniErp.Core.Catalogs
+@using MiniErp.Data
+
+<h1>Склады</h1>
+
+<table>
+    <thead>
+        <tr><th>Код</th><th>Наименование</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var warehouse in warehouses)
+        {
+            <tr>
+                <td>@warehouse.Code</td>
+                <td>@warehouse.Name</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private List<Warehouse> warehouses = [];
+
+    protected override void OnInitialized()
+    {
+        using var db = new AppDbContext();
+        warehouses = db.Warehouses.OrderBy(w =>w.Code).ToList();
+    }
+}

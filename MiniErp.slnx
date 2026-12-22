@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="MiniErp.Cli/MiniErp.Cli.csproj" />
+  <Project Path="MiniErp.Core/MiniErp.Core.csproj" />
+  <Project Path="MiniErp.Data/MiniErp.Data.csproj" />
+  <Project Path="MiniErp.Web/MiniErp.Web.csproj" />
+</Solution>
